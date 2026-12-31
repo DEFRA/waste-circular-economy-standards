@@ -72,6 +72,25 @@ index_with_row() {
   done
 }
 
+# Copy the template and index into a stash directory before switching branches.
+stash_scaffold() {
+  local dir="$1" f
+  for f in "$TEMPLATE" "$INDEX"; do
+    [[ -e $f ]] && cp "$f" "$dir/"
+  done
+  return 0
+}
+
+# After switching, create ADR_DIR and restore any scaffold file the base lacks.
+restore_scaffold() {
+  local dir="$1" f
+  mkdir -p "$ADR_DIR"
+  for f in "$TEMPLATE" "$INDEX"; do
+    [[ -e $f || ! -e $dir/${f##*/} ]] || cp "$dir/${f##*/}" "$f"
+  done
+  return 0
+}
+
 cmd_new() {
   local title="${1:-}"
   [[ -n $title ]] || die 'usage: adr.sh new "Title"'
@@ -83,7 +102,14 @@ cmd_new() {
   num="$(printf '%04d' $(($(max_number) + 1)))"
   branch="adr/$num-$slug"
   file="$ADR_DIR/$num-$slug.md"
+  local scaffold
+  scaffold="$(mktemp -d)"
+  stash_scaffold "$scaffold"
   git switch -q -c "$branch" "$BASE"
+  restore_scaffold "$scaffold"
+  rm -rf "$scaffold"
+  [[ -e $TEMPLATE && -e $INDEX ]] ||
+    die "no ADR template or index on '$BASE' or the starting branch"
   render_template "$num" "$title" >"$file"
   index_with_row "| $num | [$title]($num-$slug.md) | Proposed |" >"$INDEX.tmp"
   mv "$INDEX.tmp" "$INDEX"

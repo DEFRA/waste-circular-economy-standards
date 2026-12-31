@@ -101,6 +101,17 @@ teardown() {
   [ ! -e adrs/0001-title.md ]
 }
 
+@test "new works when the base branch has no adrs folder" {
+  git rm -rq adrs && git commit -q -m "no adrs on main"
+  git switch -q -c docs main~1
+  run "$SCRIPT" new "Use Mermaid"
+  [ "$status" -eq 0 ]
+  [ "$(git branch --show-current)" = "adr/0001-use-mermaid" ]
+  [ "$(sed -n 1p adrs/0001-use-mermaid.md)" = "# 0001. Use Mermaid" ]
+  run tail -n 1 adrs/index.md
+  [ "$output" = "| 0001 | [Use Mermaid](0001-use-mermaid.md) | Proposed |" ]
+}
+
 @test "approve moves Proposed to Accepted in file and index" {
   "$SCRIPT" new "Use Mermaid"
   run "$SCRIPT" approve 0001

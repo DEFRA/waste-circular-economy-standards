@@ -12,7 +12,7 @@ new: # TITLE="Use mermaid for diagrams": branch + ADR from template + index row
 approve: # ADR=0003: Proposed -> Accepted (file and index)
 	@scripts/adr.sh approve "$(ADR)"
 
-test: # run script tests (bats)
+test: lint # run script tests (bats)
 	bats scripts/adr.bats scripts/tools.bats
 
 lint: # shellcheck, shfmt, rumdl and the Actions lockfile
