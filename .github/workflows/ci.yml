@@ -1,0 +1,24 @@
+name: CI
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - name: Install tooling
+        run: |
+          sudo apt-get update && sudo apt-get install -y bats shellcheck shfmt
+          pipx install rumdl==0.4.5
+      - name: Install Actions lock extension
+        run: gh extension install github/gh-actions-lock
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - name: Test
+        run: make test
+        env:
+          GH_TOKEN: ${{ github.token }}

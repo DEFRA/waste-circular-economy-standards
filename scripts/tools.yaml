@@ -1,0 +1,71 @@
+# Tools needed to work on this repository locally. Run `make tools` to check them.
+# Only package-manager or prebuilt-binary installs are listed; no building from source.
+# Optional `check` is a shell command that must succeed for the tool to count as installed.
+tools:
+  git:
+    purpose: version control
+    command: git
+    install:
+      fedora: sudo dnf install git
+      debian: sudo apt-get install git
+      brew: brew install git
+  make:
+    purpose: runs the targets in the Makefile
+    command: make
+    install:
+      fedora: sudo dnf install make
+      debian: sudo apt-get install make
+      brew: xcode-select --install
+  yq:
+    purpose: reads this file for `make tools`
+    command: yq
+    install:
+      fedora: sudo dnf install yq
+      debian: sudo snap install yq
+      other: https://github.com/mikefarah/yq/releases
+      brew: brew install yq
+  bats:
+    purpose: runs the script tests (make test)
+    command: bats
+    install:
+      fedora: sudo dnf install bats
+      debian: sudo apt-get install bats
+      other: https://github.com/bats-core/bats-core/releases
+      brew: brew install bats-core
+  shellcheck:
+    purpose: lints shell scripts (make lint)
+    command: shellcheck
+    install:
+      fedora: sudo dnf install ShellCheck
+      debian: sudo apt-get install shellcheck
+      brew: brew install shellcheck
+  shfmt:
+    purpose: checks shell formatting (make lint)
+    command: shfmt
+    install:
+      fedora: sudo dnf install shfmt
+      debian: sudo apt-get install shfmt
+      other: https://github.com/mvdan/sh/releases
+      brew: brew install shfmt
+  rumdl:
+    purpose: lints Markdown (make lint), version 0.4.5 is used in CI
+    command: rumdl
+    install:
+      uv: uv tool install rumdl==0.4.5
+      pipx: pipx install rumdl==0.4.5
+      brew: brew install rumdl
+      other: https://github.com/rvben/rumdl/releases
+  gh:
+    purpose: GitHub CLI, host for the actions-lock extension
+    command: gh
+    install:
+      fedora: sudo dnf install gh
+      debian: https://github.com/cli/cli/blob/trunk/docs/install_linux.md
+      other: https://cli.github.com/
+      brew: brew install gh
+  gh-actions-lock:
+    purpose: pins Actions in actions.lock; make lint checks it
+    command: gh
+    check: gh actions-lock --help
+    install:
+      any: gh extension install github/gh-actions-lock

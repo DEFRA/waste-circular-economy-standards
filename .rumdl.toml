@@ -1,0 +1,7 @@
+[global]
+# Prose is wrapped by authors' preference, not at a fixed width.
+disable = ["MD013"]
+
+# The template's "Superseded by" link is a placeholder, not a real file.
+[per-file-ignores]
+"adrs/0000-template-adr.md" = ["MD057"]
