@@ -8,12 +8,14 @@ tools:
     install:
       fedora: sudo dnf install git
       debian: sudo apt-get install git
+      brew: brew install git
   make:
     purpose: runs the targets in the Makefile
     command: make
     install:
       fedora: sudo dnf install make
       debian: sudo apt-get install make
+      brew: xcode-select --install
   yq:
     purpose: reads this file for `make tools`
     command: yq
@@ -21,6 +23,7 @@ tools:
       fedora: sudo dnf install yq
       debian: sudo snap install yq
       other: https://github.com/mikefarah/yq/releases
+      brew: brew install yq
   bats:
     purpose: runs the script tests (make test)
     command: bats
@@ -28,12 +31,14 @@ tools:
       fedora: sudo dnf install bats
       debian: sudo apt-get install bats
       other: https://github.com/bats-core/bats-core/releases
+      brew: brew install bats-core
   shellcheck:
     purpose: lints shell scripts (make lint)
     command: shellcheck
     install:
       fedora: sudo dnf install ShellCheck
       debian: sudo apt-get install shellcheck
+      brew: brew install shellcheck
   shfmt:
     purpose: checks shell formatting (make lint)
     command: shfmt
@@ -41,6 +46,7 @@ tools:
       fedora: sudo dnf install shfmt
       debian: sudo apt-get install shfmt
       other: https://github.com/mvdan/sh/releases
+      brew: brew install shfmt
   rumdl:
     purpose: lints Markdown (make lint), version 0.4.5 is used in CI
     command: rumdl
@@ -56,6 +62,7 @@ tools:
       fedora: sudo dnf install gh
       debian: https://github.com/cli/cli/blob/trunk/docs/install_linux.md
       other: https://cli.github.com/
+      brew: brew install gh
   gh-actions-lock:
     purpose: pins Actions in actions.lock; make lint checks it
     command: gh

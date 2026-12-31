@@ -1,5 +1,5 @@
 # ADR Index
 
-| #    | Title                  | Status   |
-|------|------------------------|----------|
-| 0000 | [Readme](../README.md) | Proposed |
+| # | Title                  | Status   |
+|---|------------------------|----------|
+| - | [Readme](../README.md) | Proposed |

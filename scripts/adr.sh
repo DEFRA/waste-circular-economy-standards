@@ -17,8 +17,8 @@ die() {
 }
 
 slugify() {
-  local s="${1,,}"
-  s="$(printf '%s' "$s" | tr -cs 'a-z0-9' '-')"
+  local s
+  s="$(printf '%s' "$1" | tr '[:upper:]' '[:lower:]' | tr -cs 'a-z0-9' '-')"
   s="${s#-}"
   printf '%s' "${s%-}"
 }
@@ -35,7 +35,7 @@ max_number() {
     ((n > max)) && max=$n
   done
   while read -r ref; do
-    ref="${ref,,}"
+    ref="$(printf '%s' "$ref" | tr '[:upper:]' '[:lower:]')"
     if [[ $ref =~ (^|/)adrs?/([0-9]{4})- ]]; then
       n=$((10#${BASH_REMATCH[2]}))
       ((n > max)) && max=$n
@@ -104,10 +104,10 @@ adr_status() {
 set_status() {
   local file="$1" status="$2" line seen_s=0 seen_d=0
   while IFS= read -r line || [[ -n $line ]]; do
-    if ((! seen_s)) && [[ $line == "- Status: "* ]]; then
+    if ((seen_s == 0)) && [[ $line == "- Status: "* ]]; then
       line="- Status: $status"
       seen_s=1
-    elif ((! seen_d)) && [[ $line == "- Date: "* ]]; then
+    elif ((seen_d == 0)) && [[ $line == "- Date: "* ]]; then
       line="- Date: $(date +%F)"
       seen_d=1
     fi

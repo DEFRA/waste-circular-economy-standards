@@ -8,7 +8,7 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 TOOLS_FILE="${TOOLS_FILE:-$ROOT/scripts/tools.yaml}"
 
 command -v yq >/dev/null || {
-  echo "error: yq is needed to read tools.yaml; see https://github.com/mikefarah/yq" >&2
+  echo "error: yq is needed to read tools.yaml; macOS: brew install yq, other: https://github.com/mikefarah/yq" >&2
   exit 1
 }
 [[ -f $TOOLS_FILE ]] || {

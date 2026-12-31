@@ -21,7 +21,7 @@ The aim is that anyone can see **what** was agreed and **why** from the reposito
 - **Consistent.** Branch names, PR titles and ADR format follow the conventions below.
 - **`main` is always the agreed position.** Anything not yet agreed lives on a branch.
 - **Clean and tidy** PRs and branches are short lived and deleted once finished with.
-- **Human Responsibility** Only humans can contribute, use whatever tools you need, you remain responsible, no need to credit `sed`, `awk`, `curl`, etc.
+- **Human Responsibility** Only humans can contribute, you are responsible and accountable.
 
 ## 3. Workflow
 
@@ -35,7 +35,9 @@ flowchart LR
     open --> review[Review and discussion]
     review -- changes requested --> review
     review -- approved --> squash[Squash merge to main]
-    review -- reject --> delete[Delete branch]
+    review -- reject --> keep{Worth keeping<br/>for reference}
+    keep -- clutter --> delete[Delete branch]
+    keep -- useful --> squash
     squash --> delete
     adr -. on merge, is Accepted .-> delete
 ```

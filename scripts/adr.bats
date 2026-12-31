@@ -136,3 +136,8 @@ teardown() {
   run "$SCRIPT" approve
   [ "$status" -ne 0 ]
 }
+
+@test "script avoids bash 4+ case-modification expansions (macOS ships bash 3.2)" {
+  run jq -Rrs 'test("\\$\\{[A-Za-z0-9_]+(,,?|\\^\\^?)\\}")' "$SCRIPT"
+  [ "$output" = "false" ]
+}
